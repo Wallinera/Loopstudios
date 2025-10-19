@@ -1,0 +1,22 @@
+@use "../util" as u;
+
+.container {
+  margin: 0 auto;
+  max-width: 120rem;
+  padding: 0 8.6rem;
+  @include u.breakpoint-down(small) {
+    max-width: 70rem;
+    min-width: 37.5rem;
+    padding: 0 4.3rem;
+  }
+}
+
+.grid {
+  display: grid;
+  column-gap: 6.4rem;
+  row-gap: 9.6rem;
+}
+
+.grid--4-cols {
+  grid-template-columns: repeat(4, 1fr);
+}

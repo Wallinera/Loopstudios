@@ -1,0 +1,144 @@
+@use "../util" as u;
+
+.products {
+  margin-bottom: 15rem;
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9rem;
+
+    h2 {
+      margin-bottom: 0;
+    }
+  }
+  &__list {
+    gap: 2rem;
+    justify-content: center;
+
+    @include u.breakpoint-down(medium) {
+      grid-template-columns: repeat(2, 1fr);
+
+      img {
+        width: 100%;
+      }
+    }
+  }
+  &__list--product {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    min-width: 0;
+    box-shadow: 0 3.2rem 6.4rem rgba(0, 0, 0, 0.06);
+
+    cursor: pointer;
+    img {
+      filter: brightness(80%);
+      transition: all 0.5s;
+    }
+
+    h3 {
+      line-height: 1;
+      position: absolute;
+      z-index: 9999;
+      bottom: 0;
+      left: 10%;
+      transition: all 0.5s;
+    }
+    @include u.breakpoint-down(medium) {
+      h3 {
+        bottom: 10%;
+        font-size: 3rem;
+      }
+    }
+  }
+  &__list--product::before {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 100%;
+    padding: 100%;
+    z-index: -1;
+    background-color: white;
+  }
+
+  &__list--product:hover {
+    h3 {
+      color: black;
+    }
+    img {
+      opacity: 0.3;
+    }
+  }
+  &__button {
+    background-color: white;
+    border: none;
+    font-family: u.$font-alata;
+    font-size: 1.5rem;
+    letter-spacing: 0.5rem;
+    font-weight: 300;
+    border: 1px solid black;
+    padding: 1.2rem 4.8rem;
+    cursor: pointer;
+    transition: all 0.5s;
+  }
+  &__button:hover {
+    background-color: black;
+    color: white;
+  }
+
+  @include u.breakpoint-down(small) {
+    &__list {
+      grid-template-columns: 1fr;
+      margin-bottom: 5rem;
+    }
+
+    &__header {
+      display: block;
+      text-align: center;
+      margin-bottom: 7.2rem;
+      h2 {
+        font-size: 5.4rem;
+      }
+    }
+    &__list--product {
+      h3 {
+        font-size: 4.5rem;
+        left: 5%;
+        width: 40%;
+        margin-bottom: 0;
+      }
+      img {
+        filter: brightness(70%);
+      }
+    }
+    &__button {
+      font-size: 3.2rem;
+      display: block;
+      margin-inline: auto;
+      padding: 1.2rem 6.4rem;
+    }
+  }
+
+  @include u.breakpoint-down(xsmall) {
+    &__header {
+      margin-bottom: 5rem;
+      h2 {
+        font-size: 4.1rem;
+      }
+    }
+    &__list--product {
+      h3 {
+        font-size: 2.9rem;
+        font-weight: 400;
+      }
+      img {
+        filter: brightness(60%);
+      }
+    }
+    &__button {
+      font-size: 2.4rem;
+      padding: 1.2rem 6rem;
+    }
+  }
+}

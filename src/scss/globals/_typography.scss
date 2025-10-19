@@ -1,0 +1,52 @@
+@use "../util" as u;
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 0;
+  font-family: u.$font-josefin;
+}
+
+h1 {
+  display: inline-block;
+  font-family: u.$font-josefin;
+  color: white;
+  font-weight: 300;
+  font-size: 7rem;
+  border: 2px solid white;
+  padding: 2.4rem 0rem 2.4rem 2.4rem;
+
+  @include u.breakpoint-down(medium) {
+    font-size: 6.4rem;
+  }
+}
+
+h2 {
+  font-size: 4.5rem;
+  font-weight: 300;
+
+  color: black;
+}
+
+h3 {
+  color: var(--text-color);
+  font-weight: 300;
+  font-size: 3.5rem;
+}
+
+p {
+  font-family: u.$font-alata;
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--text-color);
+}
+
+a,
+a:visited,
+a:active {
+  text-decoration: none;
+  color: inherit;
+  font-size: 1.5rem;
+}

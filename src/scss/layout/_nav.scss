@@ -1,0 +1,121 @@
+@use "../util" as u;
+
+.nav {
+  display: flex;
+  margin-bottom: 20rem;
+  align-items: center;
+
+  &__logo {
+    width: 20%;
+
+    @include u.breakpoint-down(medium) {
+      width: 30%;
+    }
+  }
+
+  &__links {
+    display: flex;
+    list-style: none;
+    margin-left: auto;
+    gap: 4rem;
+    font-weight: 700;
+
+    hr {
+      opacity: 0;
+      width: 50%;
+      transition: opacity 0.3s;
+      .btn-mobile-nav {
+        border: none;
+        background: none;
+        cursor: pointer;
+        display: none;
+      }
+    }
+  }
+
+  &__link:hover {
+    hr {
+      opacity: 1;
+    }
+  }
+
+  &__mobile--btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: none;
+    color: white;
+    z-index: 9999;
+    font-size: 4.2rem;
+    margin-left: auto;
+    @include u.breakpoint-down(medium) {
+      display: block;
+    }
+  }
+  @include u.breakpoint-down(medium) {
+    &__links {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 9.6rem 0;
+      margin: 0;
+      gap: 3rem;
+      position: fixed;
+      top: 0;
+      right: -350px; //
+      width: 29rem;
+      height: 100vh;
+      background-color: black;
+      box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.5s ease-in-out;
+      z-index: 999;
+      overflow-y: auto;
+      opacity: 0; //
+      pointer-events: none;
+      visibility: hidden; //
+    }
+    &__open {
+      right: 0;
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    a {
+      font-size: 3.4rem;
+    }
+  }
+
+  @include u.breakpoint-down(small) {
+    margin-bottom: 30rem;
+
+    &__logo {
+      width: 40%;
+    }
+    &__mobile--btn {
+      font-size: 5.4rem;
+    }
+  }
+
+  @include u.breakpoint-down(xsmall) {
+    margin-bottom: 15rem;
+    &__links {
+      width: 100%;
+      align-items: flex-start;
+    }
+    a {
+      font-size: 3rem;
+      margin-left: 4rem;
+      font-family: u.$font-josefin;
+      font-weight: 300;
+    }
+
+    &__logo {
+      width: 50%;
+      z-index: 9999;
+    }
+    &__mobile--btn {
+      font-size: 5.4rem;
+    }
+  }
+}
