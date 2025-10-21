@@ -208,42 +208,42 @@ function ProductsHeader({ isMobile }) {
 function ProductsList({ isMobile }) {
   return (
     <div className={`products__list grid ${isMobile ? "" : "grid--4-cols"}`}>
-      <figure className="products__list--product">
+      <figure className="products__list--product" tabindex="0">
         <img src={isMobile ? earthImgMobile : earthImg} alt="earth" />
         <h3>DEEP EARTH</h3>
       </figure>
 
-      <figure className="products__list--product">
+      <figure className="products__list--product" tabindex="0">
         <img src={isMobile ? arcadeImgMobile : arcadeImg} alt="earth" />
         <h3>NIGHT ARCADE</h3>
       </figure>
 
-      <figure className="products__list--product">
+      <figure className="products__list--product" tabindex="0">
         <img src={isMobile ? soccerImgMobile : soccerImg} alt="earth" />
         <h3>SOCCER TEAM VR</h3>
       </figure>
 
-      <figure className="products__list--product">
+      <figure className="products__list--product" tabindex="0">
         <img src={isMobile ? carImgMobile : carImg} alt="earth" />
         <h3>THE GRID</h3>
       </figure>
 
-      <figure className="products__list--product">
+      <figure className="products__list--product" tabindex="0">
         <img src={isMobile ? fromUpImgMobile : fromUpImg} alt="earth" />
         <h3>FROM UP ABOVE VR</h3>
       </figure>
 
-      <figure className="products__list--product">
+      <figure className="products__list--product" tabindex="0">
         <img src={isMobile ? borealisImgMobile : borealisImg} alt="earth" />
         <h3>ROCKET BOREALIS</h3>
       </figure>
 
-      <figure className="products__list--product">
+      <figure className="products__list--product" tabindex="0">
         <img src={isMobile ? curiosityImgMobile : curiosityImg} alt="earth" />
         <h3>THE CURIOSITY</h3>
       </figure>
 
-      <figure className="products__list--product">
+      <figure className="products__list--product" tabindex="0">
         <img src={isMobile ? fisheyeImgMobile : fisheyeImg} alt="earth" />
         <h3>MAKE IT FISHEYE</h3>
       </figure>
@@ -282,21 +282,25 @@ function FooterSocials() {
         className="footer__social--logo"
         src={facebookLogo}
         alt="facebook logo"
+        tabindex="0"
       ></img>
       <img
         className="footer__social--logo"
         src={twitterLogo}
         alt="twitter logo"
+        tabindex="0"
       ></img>
       <img
         className="footer__social--logo"
         src={pinterestLogo}
         alt="pinterest logo"
+        tabindex="0"
       ></img>
       <img
         className="footer__social--logo"
         src={instaLogo}
         alt="instagram logo"
+        tabindex="0"
       ></img>
     </div>
   );
